@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>MediSentiML | Decision support</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="MediSentiML home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 5v22M5 16h22" /><circle cx="16" cy="16" r="13" /></svg>
+          </span>
+          <span class="brand-copy"><strong>MediSenti<span>ML</span></strong><small>Service decisions</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview" data-page="overview">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg>
+            Overview
+          </a>
+          <a class="nav-link" href="#reviews" data-page="reviews">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v9a2.5 2.5 0 0 1-2.5 2.5h-8l-5.5 3V18.5A2.5 2.5 0 0 1 3.5 16V7A2.5 2.5 0 0 1 5 4.5Z"/><path d="M7.5 9h9M7.5 13h6"/></svg>
+            Decision center
+          </a>
+          <a class="nav-link" href="#aspects" data-page="aspects">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>
+            Service aspects
+          </a>
+          <a class="nav-link" href="#models" data-page="models">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>
+            Model evaluation
+          </a>
+          <a class="nav-link" href="#data" data-page="data">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+            Data sources
+          </a>
+          <a class="nav-link" href="/MediSentiML_Stakeholder_Guide.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Stakeholder guide (PDF)
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon">
+              <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+            </span>
+            <strong>Privacy first</strong>
+            <p>Keep patient feedback anonymous and handle data responsibly.</p>
+            <span class="privacy-status"><i></i> Privacy reminder</span>
+          </div>
+          <div class="profile">
+            <span class="avatar">AK</span>
+            <span class="profile-copy"><strong>AKTH Research</strong><small>Project workspace</small></span>
+            <span class="profile-dots" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="menu-button" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <div class="font-size-switcher" role="group" aria-label="Text size">
+              <button class="font-scale-btn" type="button" data-font-scale="compact" title="Compact text size">A-</button>
+              <button class="font-scale-btn active" type="button" data-font-scale="standard" title="Standard comfortable text size">A</button>
+              <button class="font-scale-btn" type="button" data-font-scale="large" title="Extra-large text size">A+</button>
+            </div>
+            <span class="demo-pill"><i></i> <span>Local analysis</span></span>
+            <button class="icon-button notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i>
+            </button>
+            <span class="top-avatar">AK</span>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <div class="prototype-note"><span class="note-symbol">i</span><span><strong>Decision support is descriptive.</strong> Use validated, de-identified feedback; small samples and correlations do not prove causes or replace managerial or clinical review.</span><button id="dismiss-note" aria-label="Dismiss notice">×</button></div>
+
+          <section class="page-section active" id="page-overview" data-title="Overview">
+            <div class="page-heading">
+              <div><p class="eyebrow">CUSTOMER EXPERIENCE WORKSPACE</p><h1>Patient experience overview</h1><p class="heading-subtitle">Use patient feedback to identify service issues and track improvements.</p></div>
+              <div class="heading-actions">
+                <a class="button button-secondary" href="/download/full-report" download>Download full report (.docx)</a>
+                <button class="button button-primary" data-goto="reviews" type="button">Open decision center <span>→</span></button>
+              </div>
+            </div>
+
+            <div class="workflow-quickstart" aria-label="Quick workflow guide">
+              <div class="quickstart-step">
+                <span class="quickstart-badge">Step 1 · Data sources</span>
+                <strong>Train classifiers locally</strong>
+                <span>Upload your annotated training CSV to fit and benchmark Naive Bayes, SVM, and Random Forest.</span>
+              </div>
+              <div class="quickstart-step">
+                <span class="quickstart-badge">Step 2 · Model evaluation</span>
+                <strong>Inspect metrics &amp; test text</strong>
+                <span>Review 70/30 holdout F1, McNemar tests, confusion matrices, and live multilingual predictions.</span>
+              </div>
+              <div class="quickstart-step">
+                <span class="quickstart-badge">Step 3 · Decision center</span>
+                <strong>Classify bulk patient reviews</strong>
+                <span>Run trained models on raw feedback CSVs to rank service bottlenecks and log manager actions.</span>
+              </div>
+            </div>
+
+            <div class="metrics-grid overview-metrics">
+              <article class="metric-card"><div class="metric-label">Patient feedback analyzed</div><div class="metric-value" id="overview-patient-count">—</div><div class="metric-foot">Records in the latest analysis</div></article>
+              <article class="metric-card"><div class="metric-label">Patient positive feedback</div><div class="metric-value" id="overview-patient-positive">—</div><div class="metric-foot">Share of labeled patient feedback</div></article>
+              <article class="metric-card"><div class="metric-label">Patient negative feedback</div><div class="metric-value" id="overview-patient-negative">—</div><div class="metric-foot">Share of labeled patient feedback</div></article>
+            </div>
+            <div class="dashboard-grid">
+              <article class="panel"><div class="panel-heading"><div><h2>Highest-priority patient service themes</h2><p>Ordered by observed negative-review count</p></div></div><div id="overview-priorities" class="decision-overview-list"><p class="empty-state">Import labeled patient feedback in the Decision center to see real findings.</p><button class="button button-secondary" data-goto="reviews" type="button">Import patient feedback</button></div></article>
+            </div>
+            <footer class="page-footer"><span>© 2026 MediSentiML</span><span>Academic research prototype <i>·</i> AKTH</span></footer>
+          </section>
+
+          <section class="page-section" id="page-reviews" data-title="Decision center">
+            <div class="page-heading">
+              <div><p class="eyebrow">PATIENT SERVICE IMPROVEMENT</p><h1>Customer experience decision center</h1><p class="heading-subtitle">Prioritize patient-reported service issues with evidence, then assign and track improvement actions.</p></div>
+            </div>
+            <div class="decision-safety"><strong>Operational decision support only.</strong> Upload de-identified patient feedback. Model-generated findings are exploratory; verify predictions and service themes before acting.</div>
+            <article class="panel decision-import-panel">
+              <div class="panel-heading"><div><h2>Import patient feedback</h2><p>Classify raw reviews with your trained models or analyze an existing labeled CSV.</p></div><span class="local-badge"><i></i> Local processing</span></div>
+              <fieldset class="decision-mode-fieldset">
+                <legend>Analysis method</legend>
+                <label><input type="radio" name="decision-mode" value="predict" id="decision-predict-mode" checked> Classify raw reviews with trained models</label>
+                <label><input type="radio" name="decision-mode" value="labels" id="decision-label-mode"> Analyze supplied sentiment and aspect labels</label>
+              </fieldset>
+              <p class="decision-model-status" id="decision-model-status">Checking whether trained models are available…</p>
+              <div class="decision-input-grid">
+                <div class="decision-input-card">
+                  <label for="decision-patient-file">Patient feedback CSV</label>
+                  <input id="decision-patient-file" type="file" accept=".csv,text/csv">
+                  <p id="decision-input-help">Raw CSV: a review column is required. Optional: department and language (English, Hausa, Nigerian Pidgin, Mixed, or Other / unclear).</p>
+                  <a id="decision-template-link" href="/api/decisions/template/raw">Download raw review template</a>
+                </div>
+              </div>
+              <div class="decision-import-actions">
+                <button class="button button-primary" id="analyze-decisions-button" type="button">Analyze patient feedback</button>
+                <span>One patient feedback CSV, up to 10 MB. Data is processed locally and not retained by the analysis endpoint.</span>
+              </div>
+              <div class="upload-result" id="decision-status" aria-live="polite"></div>
+              <button class="button button-secondary" id="download-predictions-button" type="button" hidden>Download classified CSV</button>
+            </article>
+            <div id="decision-report" hidden>
+              <div class="metrics-grid decision-kpis">
+                <article class="metric-card"><div class="metric-label">Patient feedback</div><div class="metric-value" id="decision-patient-total">—</div><div class="metric-foot" id="decision-patient-negative">No file analyzed</div></article>
+              </div>
+              <div class="decision-report-grid">
+                <article class="panel"><div class="panel-heading"><div><h2>Patient experience priorities</h2><p>By negative count, then negative share</p></div></div><div id="patient-priorities" class="priority-list"></div></article>
+                <article class="panel"><div class="panel-heading"><div><h2>Language and code-switch breakdown</h2><p>Patient feedback counts by language tag and service aspect; untagged rows are shown separately</p></div></div><div id="language-priorities" class="table-scroll"></div></article>
+              </div>
+              <article class="panel decision-limitations"><h2>How to interpret this report</h2><ul id="decision-limitations"></ul></article>
+            </div>
+            <article class="panel decision-action-panel">
+              <div class="panel-heading"><div><h2>Manager action plan</h2><p>Record an owner, a measurable action, and a target date. Actions stay in this browser profile.</p></div><button class="button button-secondary" id="export-action-plan" type="button" disabled>Export decision report</button></div>
+              <form id="manager-action-form" class="manager-action-form">
+                <label for="action-focus">Finding or service area<input id="action-focus" list="decision-finding-options" maxlength="120" required></label>
+                <datalist id="decision-finding-options"></datalist>
+                <label for="action-description">Agreed action<textarea id="action-description" maxlength="500" required></textarea></label>
+                <div class="action-form-row">
+                  <label for="action-owner">Owner / team<input id="action-owner" maxlength="120" required></label>
+                  <label for="action-due-date">Target date<input id="action-due-date" type="date" required></label>
+                  <button class="button button-primary" type="submit">Add to action plan</button>
+                </div>
+              </form>
+              <div id="action-storage-status" class="upload-result" aria-live="polite"></div>
+              <div class="table-scroll">
+                <table class="action-table"><thead><tr><th>FOCUS</th><th>AGREED ACTION</th><th>OWNER</th><th>TARGET</th><th>STATUS</th><th></th></tr></thead><tbody id="manager-action-rows"></tbody></table>
+                <p id="action-empty-state" class="empty-state">No management actions recorded yet.</p>
+              </div>
+            </article>
+            <footer class="page-footer"><span>Evidence is descriptive, not causal</span><span>Use ethics-approved, de-identified data</span></footer>
+          </section>
+
+          <section class="page-section" id="page-aspects" data-title="Service aspects">
+            <div class="page-heading"><div><p class="eyebrow">PATIENT SERVICE ASPECTS</p><h1>Patient experience themes</h1><p class="heading-subtitle">Compare service themes in your imported patient feedback.</p></div><span class="outline-pill">Waiting for data</span></div>
+            <div class="aspect-detail-grid" id="aspect-detail-grid"><p class="empty-state">Import labeled feedback in the Decision center to see real aspect summaries.</p></div>
+            <article class="panel aspect-method"><span class="method-icon">i</span><div><h2>How to interpret these summaries</h2><p>These are descriptive counts from the labels supplied in your CSV. They do not establish causes or clinical risks. Small samples and labeling errors can change the apparent priorities; verify themes with the relevant teams and operational evidence.</p></div></article>
+            <footer class="page-footer"><span>Aspect categories based on project scope</span><span>Academic research prototype <i>·</i> AKTH</span></footer>
+          </section>
+
+          <section class="page-section" id="page-models" data-title="Model evaluation">
+            <div class="page-heading"><div><p class="eyebrow">RESEARCH WORKBENCH</p><h1>Model evaluation</h1><p class="heading-subtitle">Compare the classifiers in your study using held-out, labeled data.</p></div><span class="outline-pill"><i class="status-dot"></i> Awaiting research data</span></div>
+            <div class="model-callout" id="model-callout"><span class="model-callout-icon">◎</span><div><strong id="model-callout-title">No model has been trained yet</strong><p id="model-callout-message">Import a labeled CSV from Data sources to train and compare the models locally. Metrics will only appear after an actual holdout evaluation.</p></div></div>
+            <div class="model-grid">
+              <article class="model-card" data-model="naive_bayes"><div class="model-card-top"><span class="algorithm-icon">NB</span><span class="model-state" id="model-state-naive_bayes">Not trained</span></div><h2>Multinomial Naïve Bayes</h2><p>Probabilistic baseline for classifying text features.</p><div class="metric-placeholder"><span>Accuracy</span><strong id="metric-naive_bayes-accuracy">—</strong><span>Macro precision</span><strong id="metric-naive_bayes-precision">—</strong><span>Macro recall</span><strong id="metric-naive_bayes-recall">—</strong><span>Macro F1</span><strong id="metric-naive_bayes-f1">—</strong></div></article>
+              <article class="model-card" data-model="svm"><div class="model-card-top"><span class="algorithm-icon purple">SV</span><span class="model-state" id="model-state-svm">Not trained</span></div><h2>Support Vector Machine</h2><p>Linear margin-based classifier for sparse text features.</p><div class="metric-placeholder"><span>Accuracy</span><strong id="metric-svm-accuracy">—</strong><span>Macro precision</span><strong id="metric-svm-precision">—</strong><span>Macro recall</span><strong id="metric-svm-recall">—</strong><span>Macro F1</span><strong id="metric-svm-f1">—</strong></div></article>
+              <article class="model-card" data-model="random_forest"><div class="model-card-top"><span class="algorithm-icon orange">RF</span><span class="model-state" id="model-state-random_forest">Not trained</span></div><h2>Random Forest</h2><p>Ensemble classifier to benchmark against text baselines.</p><div class="metric-placeholder"><span>Accuracy</span><strong id="metric-random_forest-accuracy">—</strong><span>Macro precision</span><strong id="metric-random_forest-precision">—</strong><span>Macro recall</span><strong id="metric-random_forest-recall">—</strong><span>Macro F1</span><strong id="metric-random_forest-f1">—</strong></div></article>
+            </div>
+            <article class="panel prediction-panel">
+              <div class="panel-heading"><div><h2>Try a review with the trained model</h2><p>Get a preview of the best-performing sentiment and aspect classifiers.</p></div><span class="local-badge"><i></i> Local prediction</span></div>
+              <div class="sample-chips-bar" aria-label="Sample multilingual reviews">
+                <span class="sample-chips-label">Quick examples:</span>
+                <button class="sample-chip" type="button" data-sample-review="The medical records supervisor helped trace my old surgical file quickly, so we did not have to open a duplicate card.">English (Positive)</button>
+                <button class="sample-chip" type="button" data-sample-review="Abin ya ɓata rai sosai domin sakamakon gwajin jini ya sake jinkiri kuma babu wanda ya yi mana bayani.">Hausa (Negative)</button>
+                <button class="sample-chip" type="button" data-sample-review="I really like say the doctor listen to all my sickness story gently without rushing me comot.">Nigerian Pidgin (Positive)</button>
+                <button class="sample-chip" type="button" data-sample-review="Jiya da safe cashier na afternoon shift had no canji kuma ya ƙi accepting bank transfer a wurin biyan kuɗin.">Mixed Hausa–English (Negative)</button>
+              </div>
+              <form id="prediction-form" class="prediction-form">
+                <label for="prediction-review">Patient review<textarea id="prediction-review" maxlength="5000" rows="4" placeholder="Enter a de-identified patient review. Hausa, Nigerian Pidgin, and mixed-language text are accepted." required></textarea></label>
+                <div class="prediction-actions"><button class="button button-primary" id="prediction-submit" type="submit" disabled>Predict sentiment and aspect</button><span>Up to 5,000 characters. Text is processed locally and not saved.</span></div>
+              </form>
+              <div id="prediction-status" class="upload-result" aria-live="polite">Train the models from Data sources before trying a review.</div>
+              <div id="prediction-result" class="prediction-output" hidden aria-live="polite">
+                <div class="prediction-result-card"><span>Predicted sentiment</span><strong id="prediction-sentiment"></strong></div>
+                <div class="prediction-result-card"><span>Predicted service aspect</span><strong id="prediction-aspect"></strong></div>
+                <p id="prediction-note"></p>
+              </div>
+              <p class="evaluation-note">A prediction shows that the trained model can return labels; it does not prove that those labels are correct. Check the holdout metrics above and have a fluent human reviewer verify predictions against independently labeled examples.</p>
+            </article>
+            <article class="panel evaluation-panel" id="evaluation-panel" hidden>
+              <div class="panel-heading"><div><h2>Holdout evaluation details</h2><p id="evaluation-summary">Stratified 70/30 test results</p></div><button class="button button-secondary" id="download-report-button" type="button">Download report</button></div>
+              <div id="evaluation-tables"></div>
+            </article>
+            <article class="panel methodology-panel"><div class="panel-heading"><div><h2>Study evaluation plan</h2><p>Based on your project methodology</p></div><span class="plan-tag">PLANNED</span></div><div class="method-steps"><div><span>01</span><strong>Prepare labeled reviews</strong><small>Check eligibility, anonymization, sentiment labels, and service aspects.</small></div><div><span>02</span><strong>Extract text features</strong><small>Apply preprocessing and TF-IDF vectorization.</small></div><div><span>03</span><strong>Train &amp; compare</strong><small>Evaluate models on the planned 70/30 train-test split.</small></div><div><span>04</span><strong>Review performance</strong><small>Compare accuracy, precision, recall, and F1-score.</small></div></div><p><a href="/MediSentiML_Research_Pipeline.ipynb" download>Download the reproducible Jupyter research notebook</a>. Open it in VS Code with the project Python kernel and an approved local dataset.</p></article>
+            <footer class="page-footer"><span>Metrics require validated labels and real model runs</span><span>Academic research prototype <i>·</i> AKTH</span></footer>
+          </section>
+
+          <section class="page-section" id="page-data" data-title="Data sources">
+            <div class="page-heading"><div><p class="eyebrow">PATIENT FEEDBACK DATA</p><h1>Data sources</h1><p class="heading-subtitle">Prepare de-identified patient feedback for analysis.</p></div></div>
+            <div class="data-source-grid">
+              <article class="source-card"><span class="source-icon google">G</span><div><span class="source-status source-status-active"><i></i> Local import ready</span><h2>Public online reviews</h2><p>Prepare an approved TXT/CSV export of public reviews. This app does not scrape review sites or fetch online data automatically.</p><div class="source-meta"><span>Source type</span><strong>Public feedback</strong></div><button class="button button-secondary source-import-button" data-source="public_online_reviews" type="button">Prepare review export</button></div></article>
+              <article class="source-card"><span class="source-icon servicom">S</span><div><span class="source-status"><i></i> System connector pending</span><h2>SERVICOM feedback</h2><p>Direct access to an institutional system needs an authorized API and its integration details. An approved export can be prepared locally meanwhile.</p><div class="source-meta"><span>Source type</span><strong>Institutional feedback</strong></div><button class="button button-secondary source-import-button" data-source="servicom_feedback" type="button">Prepare approved export</button></div></article>
+            </div>
+            <article class="panel preparation-panel" id="preparation-panel">
+              <div class="panel-heading"><div><h2>Prepare raw patient feedback</h2><p>Clean unstructured patient comments into a draft CSV for human screening and annotation. Confirm study eligibility before assigning sentiment and aspect labels.</p></div><span class="local-badge"><i></i> Local processing</span></div>
+              <label class="source-select-label" for="feedback-source">Feedback source <select id="feedback-source" name="source_type" form="preparation-form"><option value="other">Unspecified / other</option><option value="public_online_reviews">Public online reviews</option><option value="servicom_feedback">SERVICOM feedback</option></select></label>
+              <label class="field-label" for="raw-text-input">Paste reviews, or choose a TXT/CSV file</label>
+              <textarea class="raw-text-input" id="raw-text-input" name="raw_text" form="preparation-form" placeholder="Paste raw reviews here. Use one review per line, or separate multi-line reviews with a blank line. Hausa and Nigerian Pidgin wording will be preserved."></textarea>
+              <div class="raw-prep-controls">
+                <label class="raw-file-picker" for="raw-file-input"><span>Choose TXT or CSV</span><input id="raw-file-input" name="file" form="preparation-form" type="file" accept=".txt,.csv,text/plain,text/csv"></label>
+                <span class="raw-file-name" id="raw-file-name">No file selected</span>
+                <label class="text-column-field" for="raw-text-column">CSV text column <input id="raw-text-column" name="text_column" form="preparation-form" type="text" placeholder="Auto-detect, or enter its header"></label>
+                <button class="button button-primary" id="prepare-button" type="submit" form="preparation-form" disabled>Clean and download annotation CSV</button>
+              </div>
+              <div class="upload-result" id="prepare-result" aria-live="polite"></div>
+              <form id="preparation-form" action="/api/prepare" method="post" enctype="multipart/form-data"></form>
+              <div class="data-safety"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Research screening required:</strong> Each row stays pending until a researcher confirms that it has at least three words, concerns an AKTH service aspect, expresses subjective sentiment, and falls within January 2021–August 2026. Set <code>eligibility_status</code> to Eligible or Exclude before training; out-of-period and undated records require review. The app preserves Hausa/Pidgin wording and negation, redacts emails and phone-like strings, and flags short or repeated reviews. Language and gold labels must be assigned by people, not guessed.</span></div>
+            </article>
+            <article class="panel upload-panel">
+              <div class="panel-heading"><div><h2>Import a review dataset</h2><p>Train and evaluate locally. Training requires reviewed sentiment and aspect labels; the CSV is processed in memory and is not saved.</p></div><span class="local-badge"><i></i> Local server only</span></div>
+              <label class="upload-zone" for="csv-upload" id="upload-zone"><span class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span><strong>Choose a CSV file <span>or drag it here</span></strong><small>Required: review, sentiment, aspect · Optional: language and 1-5 star rating · Prepared drafts also require screening status and study dates · UTF-8 · max 10 MB</small><input type="file" id="csv-upload" accept=".csv,text/csv"></label>
+              <div class="upload-actions"><span id="selected-file-name">No dataset selected</span><button class="button button-primary" id="train-button" type="button" disabled>Train and compare models</button></div>
+              <div class="upload-result" id="upload-result" aria-live="polite"></div>
+              <div class="data-safety"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Before importing:</strong> Remove names and other personal identifiers. The local service redacts email and phone-like strings but cannot detect every identifier. Follow institutional ethics approval and data-protection requirements.</span></div>
+            </article>
+            <footer class="page-footer"><span>Authorized exports only · no live web scraping or database connection</span><span>Keep identifiable patient data out of this prototype</span></footer>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
